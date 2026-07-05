@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi Tata Surya 3D — Edukasi Grafika Komputer</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loading">
+  <div class="loading-box">
+    <div class="eyebrow">Mohon tunggu</div>
+    <div id="loadingText">Memuat tekstur planet... 0%</div>
+  </div>
+</div>
+
+<div id="container"></div>
+
+<div id="title">
+  <div class="eyebrow">Simulasi Edukasi — Grafika Komputer</div>
+  <h1>🌌 Tata Surya 3D</h1>
+</div>
+
+<div id="panel">
+  <h2>Panel Kontrol</h2>
+
+  <div class="row">
+    <label>Kecepatan Simulasi <span class="val" id="speedVal">1.0x</span></label>
+    <input type="range" id="speedSlider" min="0" max="5" step="0.1" value="1">
+  </div>
+
+  <label class="check-row">
+    <input type="checkbox" id="toggleOrbit" checked> Tampilkan jalur orbit
+  </label>
+  <label class="check-row">
+    <input type="checkbox" id="toggleLabel" checked> Tampilkan label planet
+  </label>
+
+  <button class="btn primary" id="pauseBtn">⏸ Jeda</button>
+  <button class="btn" id="resetBtn">↺ Reset Kamera</button>
+  <button class="btn danger" id="blackholeBtn">🕳 Ubah Matahari jadi Black Hole</button>
+
+  <div id="planet-list"></div>
+</div>
+
+<div id="info-card">
+  <span class="close" id="closeInfo">✕</span>
+  <div class="eyebrow">DATA PLANET</div>
+  <h3 id="infoName">-</h3>
+  <div class="accent-line"></div>
+  <div class="data-row"><span>Jarak dari Matahari</span><span id="infoDist">-</span></div>
+  <div class="data-row"><span>Jarak dari Planet Terdekat</span><span id="infoNeighbor">-</span></div>
+  <div class="data-row"><span>Periode Orbit</span><span id="infoPeriod">-</span></div>
+  <div class="data-row"><span>Diameter</span><span id="infoDiameter">-</span></div>
+  <div class="fact" id="infoFact"></div>
+</div>
+
+<div id="hint">
+  klik + seret &mdash; putar kamera<br>
+  scroll &mdash; zoom<br>
+  klik planet &mdash; lihat data<br>
+  spasi &mdash; jeda &nbsp;|&nbsp; ↑/↓ &mdash; kecepatan
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

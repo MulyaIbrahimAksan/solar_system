@@ -1,0 +1,125 @@
+:root{
+  --bg: #05060d;
+  --panel-bg: rgba(10, 14, 26, 0.74);
+  --panel-border: rgba(255,255,255,0.09);
+  --text: #e9e7e2;
+  --text-dim: #9aa0ad;
+  --gold: #f4a93b;
+  --cyan: #6ee7e0;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{ box-sizing: border-box; }
+html, body{
+  margin:0; padding:0; width:100%; height:100%;
+  background: var(--bg); overflow:hidden;
+  font-family: var(--sans); color: var(--text);
+}
+#container{ position:fixed; inset:0; }
+canvas{ display:block; }
+
+.eyebrow{
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+/* ---------- loading screen ---------- */
+#loading{
+  position:fixed; inset:0; z-index:50;
+  background: var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  transition: opacity .5s ease;
+}
+#loading.hidden{ opacity:0; pointer-events:none; }
+.loading-box{ text-align:center; }
+#loadingText{
+  margin-top:8px; font-family: var(--mono); font-size:13px; color: var(--text-dim);
+}
+
+/* ---------- title ---------- */
+#title{
+  position:fixed; top:18px; left:50%; transform:translateX(-50%);
+  text-align:center; pointer-events:none; z-index:5;
+}
+#title h1{
+  margin:4px 0 0 0; font-size:18px; font-weight:600; letter-spacing:0.02em;
+}
+
+/* ---------- control panel ---------- */
+#panel{
+  position:fixed; top:18px; left:18px; width:240px;
+  background: var(--panel-bg); border:1px solid var(--panel-border);
+  border-radius:10px; padding:16px; backdrop-filter: blur(10px);
+  z-index:10;
+}
+#panel h2{
+  margin:0 0 12px 0; font-size:13px; font-weight:600;
+}
+.row{ margin-bottom:14px; }
+.row label{
+  display:flex; justify-content:space-between; font-size:12px; color: var(--text-dim);
+  margin-bottom:6px;
+}
+.row label span.val{ font-family: var(--mono); color: var(--cyan); }
+input[type=range]{
+  width:100%; accent-color: var(--gold); cursor:pointer;
+}
+.check-row{
+  display:flex; align-items:center; gap:8px; font-size:12px; color: var(--text-dim);
+  margin-bottom:10px; cursor:pointer; user-select:none;
+}
+.check-row input{ accent-color: var(--cyan); cursor:pointer; }
+button.btn{
+  width:100%; padding:9px; margin-top:4px;
+  background: rgba(255,255,255,0.05); border:1px solid var(--panel-border);
+  color: var(--text); border-radius:7px; font-family: var(--sans); font-size:12px;
+  cursor:pointer; transition: background .15s ease, border-color .15s ease;
+}
+button.btn:hover{ background: rgba(255,255,255,0.1); border-color: var(--cyan); }
+button.btn.primary{ border-color: var(--gold); color: var(--gold); }
+button.btn.danger{ border-color: #b85cff; color: #cf9bff; }
+button.btn.danger:hover{ background: rgba(184,92,255,0.12); border-color: #cf9bff; }
+button.btn.danger.active{ background: rgba(184,92,255,0.18); border-color: #cf9bff; color:#fff; }
+
+#planet-list{ display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.planet-chip{
+  font-family: var(--mono); font-size:10px; padding:5px 8px;
+  border:1px solid var(--panel-border); border-radius:5px; cursor:pointer;
+  color: var(--text-dim); background: rgba(255,255,255,0.03);
+}
+.planet-chip:hover{ color: var(--cyan); border-color: var(--cyan); }
+
+/* ---------- info card ---------- */
+#info-card{
+  position:fixed; bottom:18px; left:18px; width:260px;
+  background: var(--panel-bg); border:1px solid var(--panel-border);
+  border-radius:10px; padding:16px; backdrop-filter: blur(10px);
+  z-index:10; display:none;
+}
+#info-card .close{
+  position:absolute; top:10px; right:12px; cursor:pointer; color: var(--text-dim);
+  font-family: var(--mono); font-size:14px;
+}
+#info-card h3{ margin:0 0 2px 0; font-size:16px; }
+#info-card .accent-line{
+  width:32px; height:2px; background: var(--cyan); margin:8px 0 12px 0;
+}
+.data-row{
+  display:flex; justify-content:space-between; font-size:11px;
+  padding:5px 0; border-bottom:1px dashed var(--panel-border);
+  font-family: var(--mono); color: var(--text-dim);
+}
+.data-row span:last-child{ color: var(--text); }
+#info-card .fact{
+  margin-top:12px; font-size:12px; line-height:1.5; color: var(--text-dim);
+}
+
+/* ---------- hint ---------- */
+#hint{
+  position:fixed; bottom:18px; right:18px; text-align:right;
+  font-size:11px; color: var(--text-dim); z-index:5; pointer-events:none;
+  line-height:1.6; font-family: var(--mono);
+}
